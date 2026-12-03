@@ -1,7 +1,8 @@
-name: Update homepage feeds
+name: Update writing and feeds
 
-# Pulls the latest Substack and Medium posts (and any photos added to
-# images/instagram/) into index.html, then commits the result.
+# Ports new Substack posts into writing/, refreshes the post lists and the
+# homepage's latest posts from Substack and Medium, rebuilds the Instagram
+# card from images/instagram/, then commits the result.
 on:
   schedule:
     - cron: "17 2 * * *"   # daily, 02:17 UTC (07:47 IST)
@@ -10,13 +11,14 @@ on:
     branches: [main]
     paths:
       - "images/instagram/**"
-      - "scripts/update_home.py"
+      - "scripts/**"
+      - "data/posts.json"
 
 permissions:
   contents: write
 
 concurrency:
-  group: update-home
+  group: update-site
   cancel-in-progress: false
 
 jobs:
@@ -27,16 +29,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Refresh feeds and Instagram grid
-        run: python3 scripts/update_home.py
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+      - name: Port posts and refresh feeds
+        run: python3 scripts/update_site.py
       - name: Commit changes
         run: |
-          if git diff --quiet; then
+          git add -A writing data images/writing index.html writings.html pages/writing
+          if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
-          git commit -m "Update homepage feeds"
+          git commit -m "Update writing and feeds"
           git push

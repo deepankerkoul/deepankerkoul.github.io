@@ -31,7 +31,7 @@
       <a href="https://notes.deepankerkoul.com">Digital Garden ↗</a>
       <a href="../../detailed_cv.html">Detailed CV</a>
     </span>
-    <button class="theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+    <button class="theme-toggle" aria-label="Switch between dark and light mode"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tt-label">Dark</span></button>
     <a class="btn" href="../../index.html#subscribe">Subscribe</a>
     <button class="nav-toggle" aria-expanded="false">Menu</button>
   </nav>
@@ -141,6 +141,7 @@
 <li>Secondly, Hindus need to think if they really need to everything from the past or present to the future. Not everything is meant to be conserved, and if a society does not change over time in hopes of conservation, the resistance to change will become the cause of extinction.</li>
 <li>Thirdly, Hindus should stop looking at past for everything. An individual lives in present and a baneful worship of the past forces the individuals to be deluded into thinking that they're living in the past and they might try to mold present as a more or less futile imitation of the past.</li>
 <li>Finally, Hindus should consider that change is constant and there is nothing sanatan. In a changing society, there should be a constant revolution of old ideas and revision of existing standards.</li></ul>
+    
     <aside class="disclaimer"><h4>DISCLAIMER:</h4>
 <i>
 <p>These notes are based on my reading of the book and were originally for meant for my personal use only. As such there may inadvertently contain any biases or errors. I'd be grateful if you point out errors (if any) as well as discuss any point that you may not agree with.<p>
@@ -168,7 +169,9 @@ Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));})
 </footer>
 </div>
 <script>
-document.querySelector('.theme-toggle').addEventListener('click',function(){var r=document.documentElement,t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;localStorage.setItem('theme',t);});
+(function(){var b=document.querySelector('.theme-toggle'),l=b.querySelector('.tt-label'),r=document.documentElement;
+function sync(){l.textContent=r.dataset.theme==='dark'?'Light':'Dark';}sync();
+b.addEventListener('click',function(){var t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;localStorage.setItem('theme',t);sync();});})();
 document.querySelector('.nav-toggle').addEventListener('click',function(){var m=document.querySelector('.masthead');m.classList.toggle('open');this.setAttribute('aria-expanded',m.classList.contains('open'));});
 </script>
 </body>

@@ -31,7 +31,7 @@
       <a href="https://notes.deepankerkoul.com">Digital Garden ↗</a>
       <a href="../../detailed_cv.html" aria-current="page">Detailed CV</a>
     </span>
-    <button class="theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+    <button class="theme-toggle" aria-label="Switch between dark and light mode"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tt-label">Dark</span></button>
     <a class="btn" href="../../index.html#subscribe">Subscribe</a>
     <button class="nav-toggle" aria-expanded="false">Menu</button>
   </nav>
@@ -198,7 +198,9 @@
 </footer>
 </div>
 <script>
-document.querySelector('.theme-toggle').addEventListener('click',function(){var r=document.documentElement,t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;localStorage.setItem('theme',t);});
+(function(){var b=document.querySelector('.theme-toggle'),l=b.querySelector('.tt-label'),r=document.documentElement;
+function sync(){l.textContent=r.dataset.theme==='dark'?'Light':'Dark';}sync();
+b.addEventListener('click',function(){var t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;localStorage.setItem('theme',t);sync();});})();
 document.querySelector('.nav-toggle').addEventListener('click',function(){var m=document.querySelector('.masthead');m.classList.toggle('open');this.setAttribute('aria-expanded',m.classList.contains('open'));});
 </script>
 </body>

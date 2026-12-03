@@ -31,7 +31,7 @@
       <a href="https://notes.deepankerkoul.com">Digital Garden ↗</a>
       <a href="../../detailed_cv.html">Detailed CV</a>
     </span>
-    <button class="theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+    <button class="theme-toggle" aria-label="Switch between dark and light mode"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tt-label">Dark</span></button>
     <a class="btn" href="../../index.html#subscribe">Subscribe</a>
     <button class="nav-toggle" aria-expanded="false">Menu</button>
   </nav>
@@ -382,6 +382,7 @@
 <h3 id="persuading-china">Persuading China</h3>
 <p>Given the previous information, multilateral institutions should reach out to Chinese people because they have nothing to lose but everything to gain from the economic reforms. If the currency undervaluation and other measures are addressed, there will be a short phase of transition, but it can help China boost domestic consumption and end reliance on imports. Chinese state-owner corporations are sitting on a lot of cash so they can absorb the shock easily. Moreover, with the world turning protectionist it is in Chinese interest to address their issues. It fears going the Japanese way, but it is to be noted that Japan took too long to take the right steps and when it did it opened the flood gates.</p>
 <p>Multilateral institutions on their part have only their irrelevance to lose. To persuade China, they also need to persuade other countries to take the corrective steps. China owns large amount of foreign debt; it is in its interest to see countries behave responsibly. IMF and other multilateral institutions can use this opportunity to address the issues and to gain a stronger say in the fiscal policies of the nations.</p>
+    
     <aside class="disclaimer"><h4>DISCLAIMER:</h4>
 <i>
 <p>These notes are based on my reading of the book and were originally for meant for my personal use only. As such there may inadvertently contain any biases or errors. I'd be grateful if you point out errors (if any) as well as discuss any point that you may not agree with.<p>
@@ -409,7 +410,9 @@ Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));})
 </footer>
 </div>
 <script>
-document.querySelector('.theme-toggle').addEventListener('click',function(){var r=document.documentElement,t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;localStorage.setItem('theme',t);});
+(function(){var b=document.querySelector('.theme-toggle'),l=b.querySelector('.tt-label'),r=document.documentElement;
+function sync(){l.textContent=r.dataset.theme==='dark'?'Light':'Dark';}sync();
+b.addEventListener('click',function(){var t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;localStorage.setItem('theme',t);sync();});})();
 document.querySelector('.nav-toggle').addEventListener('click',function(){var m=document.querySelector('.masthead');m.classList.toggle('open');this.setAttribute('aria-expanded',m.classList.contains('open'));});
 </script>
 </body>
