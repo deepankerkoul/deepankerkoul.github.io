@@ -15,7 +15,14 @@ Run daily by .github/workflows/update-site.yml (and on demand). It:
 4. Builds the homepage Instagram card from photos in images/instagram/.
 
 data/posts.json only grows: a post that drops out of a feed (feeds show the
-newest 10-20) stays listed. Edit it by hand to fix a category or remove a post.
+newest 10-20) stays listed. Edit it by hand to remove a post or change its tags.
+
+Tags: every post has a "tags" list, any of: fiction, non-fiction, tech,
+society-and-policy (labels in TAGS below). New posts get default tags from
+default_tags(); after that the tags in data/posts.json are kept as you left
+them, so edit them there. The Curated Writings page filters by tag, and the
+Fiction / Non Fiction / Public Policy pages list the posts with the matching
+tag (see TAG_PAGES).
 
 Usage: python3 scripts/update_site.py [--cache DIR]
   --cache DIR   save fetched feeds/images in DIR and reuse them (for testing)
@@ -44,11 +51,12 @@ UA = "Mozilla/5.0 (compatible; static-site-updater/1.0)"
 
 SUBSTACKS = {
     "thought-bubble": {
-        "name": "Thought Bubble", "full": 'Deepanker\'s "Thought Bubble"', "category": "nonfiction",
+        "name": "Thought Bubble", "full": 'Deepanker\'s "Thought Bubble"', "tags": ["non-fiction"],
         "home": "https://deepanker.substack.com/", "feed": "https://deepanker.substack.com/feed",
     },
     "reluctant-conservative": {
-        "name": "The Reluctant Conservative", "full": "The Reluctant Conservative", "category": "policy",
+        "name": "The Reluctant Conservative", "full": "The Reluctant Conservative",
+        "tags": ["non-fiction", "society-and-policy"],
         "home": "https://reluctantconservative.substack.com/", "feed": "https://reluctantconservative.substack.com/feed",
     },
 }
@@ -62,13 +70,20 @@ MEDIUM_FEEDS = [
     "https://medium.com/feed/deepanker/tagged/reflections",
 ]
 INSTA_PROFILE = "https://www.instagram.com/deepankerkaul/"
-CATEGORY_LABEL = {"fiction": "Fiction", "nonfiction": "Non Fiction", "policy": "Public Policy"}
-# Pages that carry post lists: path -> (list key, link prefix back to the site root)
-LIST_PAGES = {
-    "writings.html": [("all", "")],
-    "pages/writing/writing_fiction.html": [("fiction", "../../")],
-    "pages/writing/writing_nonfiction.html": [("nonfiction", "../../")],
-    "pages/writing/writing_policy.html": [("policy", "../../")],
+# Tag id -> label, in the order the filter shows them.
+TAGS = {"fiction": "Fiction", "non-fiction": "Non-fiction", "tech": "Tech", "society-and-policy": "Society and Policy"}
+# Medium topic tags that imply one of ours (for new Medium posts only).
+MEDIUM_TAG_HINTS = {
+    "tech": {"technology", "tech", "ai", "artificial-intelligence", "machine-learning", "deep-learning",
+             "data-science", "programming", "software", "internet", "startup", "startups"},
+    "society-and-policy": {"politics", "policy", "public-policy", "india", "society", "history", "economics",
+                           "government", "democracy", "geopolitics", "feminism", "kashmir"},
+}
+# Category pages: path -> (marker key, tag listed there, label for "back" links on posts)
+TAG_PAGES = {
+    "pages/writing/writing_fiction.html": ("fiction", "fiction", "Fiction"),
+    "pages/writing/writing_nonfiction.html": ("nonfiction", "non-fiction", "Non Fiction"),
+    "pages/writing/writing_policy.html": ("policy", "society-and-policy", "Public Policy"),
 }
 
 CACHE = None
@@ -213,18 +228,20 @@ def clean_substack(content_html, slug):
 def render_post_page(post, pub, body_html, template):
     mins = max(1, round(len(BeautifulSoup(body_html, "html.parser").get_text(" ").split()) / 230))
     medium = (f'<a class="label" href="{html.escape(post["medium"])}">Also on Medium ↗</a>' if post.get("medium") else "")
-    cat = post["category"]
-    cat_page = {"policy": "writing_policy", "fiction": "writing_fiction"}.get(cat, "writing_nonfiction")
+    tags = post.get("tags") or []
+    cat_page, cat_label = next(((os.path.basename(path)[:-5], label) for path, (_, tag, label) in TAG_PAGES.items()
+                                if tag in tags), ("writing_nonfiction", "Non Fiction"))
     main = f"""
 <header class="page-head post-head">
   <div class="crumbs">
-    <a class="label" href="../pages/writing/{cat_page}.html">← {CATEGORY_LABEL[cat]}</a>
+    <a class="label" href="../pages/writing/{cat_page}.html">← {cat_label}</a>
     <span class="label"><b>●</b> {html.escape(pub["full"])} · Substack</span>
   </div>
   <h1>{html.escape(post["title"])}</h1>
   {f'<p class="dek">{html.escape(post["excerpt"])}</p>' if post.get("excerpt") else ''}
   <div class="facts">
     <span class="label">{nice_date(post["date"])}</span>
+    {tag_links(tags, "../writings.html")}
     <span class="label">~{mins} min read</span>
     <a class="label" href="{html.escape(post["original"])}">Originally published on Substack ↗</a>
     {medium}
@@ -271,7 +288,7 @@ def read_substack(posts):
             post.update({
                 "id": f"substack:{slug}", "slug": slug, "title": (item.findtext("title") or "").strip(),
                 "date": parse_date(item.findtext("pubDate")), "source": pub["name"], "pub": key,
-                "category": post.get("category", pub["category"]), "url": f"writing/{slug}.html", "original": link,
+                "tags": post.get("tags") or list(pub["tags"]), "url": f"writing/{slug}.html", "original": link,
                 "excerpt": html.unescape(BeautifulSoup(item.findtext("description") or "", "html.parser").get_text()).strip(),
                 "image": enclosure.get("url") if enclosure is not None else "", "external": False,
             })
@@ -330,10 +347,9 @@ def collect_medium(posts):
                 continue
             pid = f"medium:{guid}"
             old = posts.get(pid, {})
-            is_fiction = ("fiction" in cats or "short-story" in cats) and "nonfiction" not in cats
             posts[pid] = {
                 "id": pid, "title": title, "date": date, "source": "Medium", "url": link, "external": True,
-                "category": old.get("category", "fiction" if is_fiction else "nonfiction"),
+                "tags": old.get("tags") or default_tags(cats),
                 "kind": "Book review" if "book-review" in cats else old.get("kind", ""),
                 "excerpt": snip.get_text(" ", strip=True) if snip else old.get("excerpt", ""),
             }
@@ -341,30 +357,57 @@ def collect_medium(posts):
     return latest
 
 
+def default_tags(cats):
+    """Tags for a new Medium post, from its Medium topic tags."""
+    cats = {c.lower() for c in cats if c}
+    fiction = bool(cats & {"fiction", "short-story", "short-fiction", "flash-fiction"}) and "nonfiction" not in cats
+    tags = ["fiction" if fiction else "non-fiction"]
+    tags += [t for t, hints in MEDIUM_TAG_HINTS.items() if cats & hints]
+    return tags
+
+
+def tag_links(tags, writings_href, filter_here=False):
+    """Tag chips. On the Curated Writings page they filter in place; elsewhere they link to it."""
+    chips = []
+    for t in TAGS:
+        if t in tags:
+            attr = f' data-tag="{t}"' if filter_here else ""
+            chips.append(f'<a class="tag"{attr} href="{writings_href}#tag={t}">{TAGS[t]}</a>')
+    return f'<span class="tags">{"".join(chips)}</span>' if chips else ""
+
+
 # ---------------------------------------------------------------- rendering
-def render_list(items, prefix, by_year=False):
+def render_filter(items):
+    counts = {t: sum(t in (p.get("tags") or []) for p in items) for t in TAGS}
+    chips = [f'<button type="button" data-tag="" aria-pressed="true">All <span>{len(items)}</span></button>']
+    chips += [f'<button type="button" data-tag="{t}" aria-pressed="false">{label} <span>{counts[t]}</span></button>'
+              for t, label in TAGS.items() if counts[t]]
+    return f'<div class="tagfilter" role="group" aria-label="Filter by tag"><span class="label">Filter</span>{"".join(chips)}</div>'
+
+
+def render_list(items, prefix, writings_href, filter_here=False):
+    """Posts grouped by year: year on the left, that year's posts on the right."""
     out, year = [], None
     for p in items:
-        if by_year and p["date"][:4] != year:
+        if p["date"][:4] != year:
             if year is not None:
-                out.append("</ul>")
+                out.append("</ul></div>")
             year = p["date"][:4]
-            out.append(f'<h3 class="year">{year}</h3>\n<ul class="postlist">')
+            out.append(f'<div class="yr"><h3 class="year">{year}</h3>\n<ul class="postlist">')
         href = p["url"] if p.get("external") else prefix + p["url"]
-        ext = ""
+        tags = p.get("tags") or []
+        ext = tag_links(tags, writings_href, filter_here)
         meta = [nice_date(p["date"]), f'<b>{html.escape(p["source"])}{" ↗" if p.get("external") else ""}</b>']
         if p.get("kind"):
             meta.append(html.escape(p["kind"]))
         if p.get("minutes"):
             meta.append(f'{p["minutes"]} min read')
         excerpt = f'<p>{html.escape(p["excerpt"])}</p>' if p.get("excerpt") else ""
-        out.append(f'<li><a class="t" href="{html.escape(href)}">{html.escape(p["title"])}</a>{ext}'
-                   f'<span class="meta">{" · ".join(meta)}</span>{excerpt}</li>')
-    if by_year and year is not None:
-        out.append("</ul>")
-    if not by_year:
-        out = ['<ul class="postlist">'] + out + ["</ul>"]
-    return "\n".join(out)
+        out.append(f'<li data-tags="{" ".join(tags)}"><a class="t" href="{html.escape(href)}">{html.escape(p["title"])}</a>'
+                   f'<span class="meta">{" · ".join(meta)}</span>{excerpt}{ext}</li>')
+    if year is not None:
+        out.append("</ul></div>")
+    return '<div class="years">\n' + "\n".join(out) + "\n</div>"
 
 
 def replace_block(page, key, inner):
@@ -428,12 +471,15 @@ def main():
         open(DATA, "w", encoding="utf-8").write(data)
         print("updated data/posts.json")
 
-    for rel, blocks in LIST_PAGES.items():
+    page = open(os.path.join(ROOT, "writings.html"), encoding="utf-8").read()
+    if ordered:
+        page = replace_block(page, "list:all", render_filter(ordered) + "\n" + render_list(ordered, "", "", filter_here=True))
+    write_if_changed("writings.html", page)
+    for rel, (key, tag, _) in TAG_PAGES.items():
         page = open(os.path.join(ROOT, rel), encoding="utf-8").read()
-        for key, prefix in blocks:
-            items = ordered if key == "all" else [p for p in ordered if p["category"] == key]
-            if items:
-                page = replace_block(page, f"list:{key}", render_list(items, prefix, by_year=(key == "all")))
+        items = [p for p in ordered if tag in (p.get("tags") or [])]
+        if items:
+            page = replace_block(page, f"list:{key}", render_list(items, "../../", "../../writings.html"))
         write_if_changed(rel, page)
 
     home = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()

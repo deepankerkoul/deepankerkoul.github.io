@@ -6,7 +6,9 @@
     "source": "Medium",
     "url": "https://deepankerkaul.medium.com/why-ill-never-trust-settl-again-a-tenant-s-nightmare-a5ea3091bac9",
     "external": true,
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction"
+    ],
     "kind": "",
     "excerpt": "Evicted suddenly & left chasing deposit, a story of relentless hardship and frustration that just refuses to end anytime soon."
   },
@@ -17,7 +19,10 @@
     "source": "Medium",
     "url": "https://medium.com/deepanker/obamas-america-first-blunder-eccc1620502e",
     "external": true,
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction",
+      "society-and-policy"
+    ],
     "kind": "",
     "excerpt": "Obama’s cautious diplomacy in Iraq and Libya foreshadowed Trump’s America First, marking a shift in US global engagement."
   },
@@ -28,7 +33,10 @@
     "source": "Medium",
     "url": "https://medium.com/deepanker/when-i-hit-you-book-review-4a0bd35919fe",
     "external": true,
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction",
+      "society-and-policy"
+    ],
     "kind": "Book review",
     "excerpt": "A harrowing tale of domestic violence and resilience: Meena Kandasamy’s “When I Hit You” challenges societal norms and empathy."
   },
@@ -39,7 +47,9 @@
     "date": "2024-05-30",
     "source": "Thought Bubble",
     "pub": "thought-bubble",
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction"
+    ],
     "url": "writing/quick-intro.html",
     "original": "https://deepanker.substack.com/p/quick-intro",
     "excerpt": "Basic Background",
@@ -54,7 +64,10 @@
     "date": "2023-05-07",
     "source": "Thought Bubble",
     "pub": "thought-bubble",
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction",
+      "society-and-policy"
+    ],
     "url": "writing/07-parting-thoughts-savarkar.html",
     "original": "https://deepanker.substack.com/p/07-parting-thoughts-savarkar",
     "excerpt": "#TIL moments from the life of VD Savarkar: a poet, historian, revolutionary, and the father of Hindutva ideology in India.",
@@ -70,7 +83,10 @@
     "date": "2023-04-22",
     "source": "Thought Bubble",
     "pub": "thought-bubble",
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction",
+      "society-and-policy"
+    ],
     "url": "writing/05-from-mundane-to-meaningful.html",
     "original": "https://deepanker.substack.com/p/05-from-mundane-to-meaningful",
     "excerpt": "How phones and trains helped me be a little more empathetic to the female experience.",
@@ -86,7 +102,10 @@
     "date": "2023-03-18",
     "source": "Thought Bubble",
     "pub": "thought-bubble",
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction",
+      "society-and-policy"
+    ],
     "url": "writing/05-preaching-to-the-choir-to-make.html",
     "original": "https://deepanker.substack.com/p/05-preaching-to-the-choir-to-make",
     "excerpt": "A review of the book - \"We should all be Feminists\" by Chimamanda Ngozi",
@@ -102,7 +121,10 @@
     "date": "2022-11-14",
     "source": "Thought Bubble",
     "pub": "thought-bubble",
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction",
+      "society-and-policy"
+    ],
     "url": "writing/04-revisiting-khilafat-and-the-isolation.html",
     "original": "https://deepanker.substack.com/p/04-revisiting-khilafat-and-the-isolation",
     "excerpt": "Revisiting Khilafat movement, Gandhi and the perhaps the beginning of Hindu Muslim distrust in India, guised as an example of unity in official history taught in school.",
@@ -118,7 +140,10 @@
     "date": "2022-11-06",
     "source": "Thought Bubble",
     "pub": "thought-bubble",
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction",
+      "society-and-policy"
+    ],
     "url": "writing/03-liberals-stop-falling-in-the-identity.html",
     "original": "https://deepanker.substack.com/p/03-liberals-stop-falling-in-the-identity",
     "excerpt": "Identity politics is a trap, but somehow people keep mistaking the cause as the solution.",
@@ -134,7 +159,9 @@
     "date": "2022-11-01",
     "source": "The Reluctant Conservative",
     "pub": "reluctant-conservative",
-    "category": "policy",
+    "tags": [
+      "non-fiction"
+    ],
     "url": "writing/update-a-second-home.html",
     "original": "https://reluctantconservative.substack.com/p/update-a-second-home",
     "excerpt": "Hi, Thanks for subscribing to The Reluctant Conservative.",
@@ -149,7 +176,9 @@
     "date": "2022-10-28",
     "source": "Thought Bubble",
     "pub": "thought-bubble",
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction"
+    ],
     "url": "writing/2-on-marriage-and-search-for-partners.html",
     "original": "https://deepanker.substack.com/p/2-on-marriage-and-search-for-partners",
     "excerpt": "Some thoughts about how to look for a partner, and the contradictions in either approaches.",
@@ -165,7 +194,10 @@
     "date": "2022-10-24",
     "source": "Thought Bubble",
     "pub": "thought-bubble",
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction",
+      "society-and-policy"
+    ],
     "url": "writing/unshackling-india.html",
     "original": "https://deepanker.substack.com/p/unshackling-india",
     "excerpt": "Insights from Harish Damodaran’s “Break to Breakthrough” plus throwback to an Economic Rap Battle between Keynes and Hayek.",
@@ -181,7 +213,10 @@
     "source": "Medium",
     "url": "https://medium.com/deepanker/a-promised-land-a96c2701946a",
     "external": true,
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction",
+      "society-and-policy"
+    ],
     "kind": "Book review",
     "excerpt": "I’d recommend it to anyone who’s interested in Policy, Politics or leadership in general. This book is a good companion in your journey"
   },
@@ -192,7 +227,10 @@
     "source": "Medium",
     "url": "https://medium.com/deepanker/in-defence-of-har-ghar-tiranga-f0f0d55ebd0",
     "external": true,
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction",
+      "society-and-policy"
+    ],
     "kind": "",
     "excerpt": "Har Ghar Tiranga is a campaign to mark the 75 years of Indian Independence but there are some apprehensions."
   },
@@ -203,7 +241,9 @@
     "source": "Medium",
     "url": "https://medium.com/deepanker/the-rosie-result-a-book-review-4e735ef81611",
     "external": true,
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction"
+    ],
     "kind": "Book review",
     "excerpt": "Though fiction, it ask some profound questions: What is normal? Who is a normal person & who is not? Who gets to decide what is Normal?"
   },
@@ -214,7 +254,11 @@
     "date": "2022-04-17",
     "source": "The Reluctant Conservative",
     "pub": "reluctant-conservative",
-    "category": "policy",
+    "tags": [
+      "non-fiction",
+      "tech",
+      "society-and-policy"
+    ],
     "url": "writing/internet-the-slaughterhouse-and-the.html",
     "original": "https://reluctantconservative.substack.com/p/internet-the-slaughterhouse-and-the",
     "excerpt": "In the years to come, we'll see internet kill a number of languages, but maybe it will be their savior as well.",
@@ -229,7 +273,10 @@
     "source": "Medium",
     "url": "https://medium.com/deepanker/book-review-the-lover-boy-of-bahawalpur-4b8a8080667c",
     "external": true,
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction",
+      "society-and-policy"
+    ],
     "kind": "Book review",
     "excerpt": "The Lover Boy of Bahawalpur: How the Pulwama Case was cracked (Book Link) by Rahul Pandita is one of the laziest books I have read in a…"
   },
@@ -240,7 +287,10 @@
     "date": "2022-02-11",
     "source": "The Reluctant Conservative",
     "pub": "reluctant-conservative",
-    "category": "policy",
+    "tags": [
+      "non-fiction",
+      "society-and-policy"
+    ],
     "url": "writing/first-principles-a-guide-to-thinking.html",
     "original": "https://reluctantconservative.substack.com/p/first-principles-a-guide-to-thinking",
     "excerpt": "We live in polarized times and we know it. But how did we get here and how to grow out of it?",
@@ -255,7 +305,10 @@
     "date": "2022-02-05",
     "source": "The Reluctant Conservative",
     "pub": "reluctant-conservative",
-    "category": "policy",
+    "tags": [
+      "non-fiction",
+      "society-and-policy"
+    ],
     "url": "writing/what-is-reluctant-conservative.html",
     "original": "https://reluctantconservative.substack.com/p/what-is-reluctant-conservative",
     "excerpt": "A short history of where I come from and where this is headed",
@@ -270,7 +323,9 @@
     "date": "2021-11-23",
     "source": "Thought Bubble",
     "pub": "thought-bubble",
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction"
+    ],
     "url": "writing/coming-soon.html",
     "original": "https://deepanker.substack.com/p/coming-soon",
     "excerpt": "Welcome to Deepanker's \"Thought Bubble\"💭, a newsletter about fleeting thoughts, some that pop in a moment, while others that keep on expanding till your amazed.",
@@ -285,7 +340,10 @@
     "source": "Medium",
     "url": "https://medium.com/deepanker/a-story-from-home-curfewed-night-a-book-review-ec27c8a2e3ae",
     "external": true,
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction",
+      "society-and-policy"
+    ],
     "kind": "Book review",
     "excerpt": "Curfewed Night took me back home to Kashmir and showed me the other side of the story that I knew but hadn’t had a chance to understand."
   },
@@ -296,7 +354,9 @@
     "source": "Medium",
     "url": "https://medium.com/deepanker/reading-is-under-appreciated-9c4f43bd9da1",
     "external": true,
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction"
+    ],
     "kind": "",
     "excerpt": "This article is in response to Manu Joseph’s article in Livemint titled: Are the intellectual benefits of reading overrated."
   },
@@ -307,7 +367,9 @@
     "source": "Medium",
     "url": "https://medium.com/deepanker/identity-58e57255e897",
     "external": true,
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction"
+    ],
     "kind": "",
     "excerpt": "I listened to my favorite podcast host, Amit Verma, proclaim that one should not base his identity on the basis of religion, region or…"
   },
@@ -318,7 +380,10 @@
     "source": "Medium",
     "url": "https://medium.com/deepanker/born-a-crime-review-a976de58937a",
     "external": true,
-    "category": "nonfiction",
+    "tags": [
+      "non-fiction",
+      "society-and-policy"
+    ],
     "kind": "Book review",
     "excerpt": "When I picked “Born a Crime” by Trevor Noah, I had no idea who he was. I had seen the cover page a couple of times on GoodReads and it had…"
   },
@@ -329,7 +394,9 @@
     "source": "Medium",
     "url": "https://medium.com/deepanker/my-spoilt-communist-son-1a442888dc23",
     "external": true,
-    "category": "fiction",
+    "tags": [
+      "fiction"
+    ],
     "kind": "",
     "excerpt": "Yup, that’s exactly what my mom mumbled to me when I insisted on changing a TV channel that was giving a very biased account of a certain…"
   },
@@ -340,7 +407,9 @@
     "source": "Medium",
     "url": "https://medium.com/deepanker/https-medium-com-deepankerkaul-the-mirror-a45dca62ba1c",
     "external": true,
-    "category": "fiction",
+    "tags": [
+      "fiction"
+    ],
     "kind": "",
     "excerpt": "One of the most dreadful things in life is a mirror and yet it holds some of the darkest lessons for one to explore."
   },
@@ -351,7 +420,9 @@
     "source": "Medium",
     "url": "https://medium.com/deepanker/stalker-diaries-5127fbc92222",
     "external": true,
-    "category": "fiction",
+    "tags": [
+      "fiction"
+    ],
     "kind": "",
     "excerpt": "Unfinished stories in the era of Facebook"
   },
@@ -362,7 +433,9 @@
     "source": "Medium",
     "url": "https://medium.com/deepanker/old-woman-and-the-leaves-d899875ee6e4",
     "external": true,
-    "category": "fiction",
+    "tags": [
+      "fiction"
+    ],
     "kind": "",
     "excerpt": "Like many before me, I too hold the belief that the mountains and the forests hold unimaginable treasures in their bosoms, one that a man…"
   },
@@ -373,7 +446,9 @@
     "source": "Medium",
     "url": "https://medium.com/deepanker/home-the-pain-in-survival-944659c40a0f",
     "external": true,
-    "category": "fiction",
+    "tags": [
+      "fiction"
+    ],
     "kind": "",
     "excerpt": "As I wander through the ruins that I once called home I can’t help but feel the obvious despair and hopelessness. Everything that I once…"
   }
