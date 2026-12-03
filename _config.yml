@@ -1,0 +1,7 @@
+# GitHub Pages (Jekyll) settings. Pages are plain HTML; these folders are
+# notes and tooling, not part of the website.
+exclude:
+  - docs
+  - scripts
+  - data
+  - README.md
