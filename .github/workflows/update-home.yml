@@ -1,0 +1,42 @@
+name: Update homepage feeds
+
+# Pulls the latest Substack and Medium posts (and any photos added to
+# images/instagram/) into index.html, then commits the result.
+on:
+  schedule:
+    - cron: "17 2 * * *"   # daily, 02:17 UTC (07:47 IST)
+  workflow_dispatch:        # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+    paths:
+      - "images/instagram/**"
+      - "scripts/update_home.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-home
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh feeds and Instagram grid
+        run: python3 scripts/update_home.py
+      - name: Commit changes
+        run: |
+          if git diff --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Update homepage feeds"
+          git push
