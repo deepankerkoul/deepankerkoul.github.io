@@ -351,8 +351,8 @@ def render_list(items, prefix, by_year=False):
             year = p["date"][:4]
             out.append(f'<h3 class="year">{year}</h3>\n<ul class="postlist">')
         href = p["url"] if p.get("external") else prefix + p["url"]
-        ext = '<span class="ext">Medium ↗</span>' if p.get("external") else ""
-        meta = [nice_date(p["date"]), f'<b>{html.escape(p["source"])}</b>']
+        ext = ""
+        meta = [nice_date(p["date"]), f'<b>{html.escape(p["source"])}{" ↗" if p.get("external") else ""}</b>']
         if p.get("kind"):
             meta.append(html.escape(p["kind"]))
         if p.get("minutes"):
