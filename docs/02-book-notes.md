@@ -1,6 +1,34 @@
 # 02 · Adding a book note
 
-A book note appears in up to three places: its own page, the Book Notes index, and (optionally) the homepage bookshelf. All three are edited by hand.
+A book note appears in up to three places: its own page, the Book Notes index, and (optionally) the homepage bookshelf. The converter below can fill in all three, or you can edit them by hand.
+
+## Quickest way: convert your Markdown note
+
+If the note is in Markdown or Obsidian, one command makes the page, saves the cover and lists the book:
+
+```bash
+pip install -r scripts/requirements-md.txt
+```
+
+```bash
+python3 scripts/md_to_html.py book "path/to/Note.md" --vault "path/to/ObsidianVault" --list --home
+```
+
+Put the book's details in the note's front matter:
+
+```yaml
+---
+title: Fault Lines
+author: Raghuram G. Rajan
+link: https://www.amazon.in/dp/...
+cover: fault-lines.jpg
+description: One or two sentences for the Book Notes card.
+---
+```
+
+`--list` adds the card to the Book Notes index and `--home` adds the cover to the homepage bookshelf. Run `python3 scripts/md_to_html.py --help` for every option. In Claude Code, the **md-to-html** skill (`.claude/skills/md-to-html/`) does all of this for you: ask Claude to "turn this note into a book note".
+
+The steps below are the manual way, and explain what the converter produces.
 
 ## 1. Add the cover
 

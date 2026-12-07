@@ -22,6 +22,9 @@ It never deletes posts. A post that falls out of a feed stays listed.
 
 ## Writing a post by hand
 
+**From Markdown:** `python3 scripts/md_to_html.py post "Essay.md"` makes the page and the `posts.json` entry in one step. Use front matter for `title`, `description`, `date`, `tags` and `newsletter`. Claude Code's **md-to-html** skill runs it for you. The manual steps are:
+
+
 1. **Pick a slug**: short, lower-case, with hyphens, for example `notes-on-federalism`.
 2. **Create the page**: copy `docs/templates/blog-post.html` to `writing/notes-on-federalism.html` and replace everything in CAPITALS:
    - In `<head>`: the title, the one-line summary (three places) and the slug in the `canonical` and `og:url` links.

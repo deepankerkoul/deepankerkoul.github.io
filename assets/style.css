@@ -447,3 +447,4 @@ h1, h2, h3 { color: var(--ink); font-weight: 600; line-height: 1.15; letter-spac
   .signup { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.prose mark { background: var(--highlight); color: inherit; padding: 0 0.15em; border-radius: 2px; }

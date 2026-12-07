@@ -12,6 +12,8 @@ These notes explain how the site is put together and how to change it.
 
 Templates to copy are in [`docs/templates/`](templates/).
 
+To turn a Markdown/Obsidian note into a book note or blog post, use `scripts/md_to_html.py`, or ask Claude Code, which uses the **md-to-html** skill in `.claude/skills/`.
+
 ## How the site works
 
 - **Every page is a plain HTML file.** No build step makes them. To change a page, edit its HTML and push. GitHub Pages publishes it within a minute or two.
